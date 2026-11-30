@@ -1,6 +1,6 @@
-# Ateliers AI Assistant
+# atelier-yuu AI Assistant
 
-![Ateliers AI Assistant](assets/branding/readme-header.png)
+![atelier-yuu AI Assistant](assets/branding/readme-header.png)
 
 現在の仕上げ版は **0.7.0**。第二段階の一般アイコンを EXE・ウィンドウ・監視トレイ・既存パッケージへ組み込み、製品情報を統一しました。機能の到達点は Phase 7 MVP と、その後の最大4件の独立画面監視です。更新前に旧 Worker を停止し、Desktop と `Worker/` を同じ版で更新してください。
 
@@ -58,7 +58,7 @@ Phase 5 導入時の実装版は **5.0.0**。DB Migration・既存 ID の変更�
 
 ```powershell
 pwsh -File tests/Verify-WorkerDisplay.ps1 -GitHub
-dotnet run --project tests/Ateliers.Ai.Assistant.Desktop.Tests -- --github-repository microsoft/vscode
+dotnet run --project tests/AtelierYuu.Ai.Assistant.Desktop.Tests -- --github-repository microsoft/vscode
 ```
 
 ## Phase 4 導入と UI 整理の記録
@@ -98,8 +98,8 @@ NavigationView の「Web 情報収集」で公開 HTTP(S) の RSS / Atom URL を
 自動検証は既存36件＋Web 17件の全53シナリオで Debug / Release とも成功しました。`tests/Verify-WebMonitoringDisplay.ps1` で実 WinUI の入力・一覧・2プロセスでの復元と重複防止・収集中終了も確認しています。実 RSS と実 Ollama を組み合わせた E2E は未実施です。利用者環境で同じフィードを2回、さらに再起動後に再実行し、通知が増えないことと元記事・保存ファイルを開けることを確認してください。
 
 ```powershell
-dotnet run --project tests/Ateliers.Ai.Assistant.Desktop.Tests
-dotnet run --project tests/Ateliers.Ai.Assistant.Desktop.Tests -c Release
+dotnet run --project tests/AtelierYuu.Ai.Assistant.Desktop.Tests
+dotnet run --project tests/AtelierYuu.Ai.Assistant.Desktop.Tests -c Release
 ./tests/Verify-WebMonitoringDisplay.ps1
 ./tests/Verify-WebArticleDeletion.ps1
 ```
@@ -113,7 +113,7 @@ WinUI 3 + MVVM のローカル AI チャットです。Ollama のモデル一覧
 設計文書は別リポジトリで管理し、`docs/` から Git Submodule として参照します。
 
 ```powershell
-git clone --recurse-submodules https://github.com/yuu-git/ateliers-ai-assistant.git
+git clone --recurse-submodules https://github.com/Yuu503/atelier-yuu-ai-assistant.git
 # 既にクローン済みの場合
 git submodule update --init --recursive
 ```
@@ -136,7 +136,7 @@ Markdown 表示には別途 WebView2 Runtime が必要です。利用できな�
 Unpackaged 起動の場合は、次の設定でビルドし、出力先の EXE を実行できます。ランタイム未導入の環境で検証する場合に限り `WindowsAppSDKSelfContained=true` を指定できます。
 
 ```powershell
-dotnet build src/Ateliers.Ai.Assistant.Desktop/Ateliers.Ai.Assistant.Desktop.csproj -p:Platform=x64 -p:WindowsPackageType=None -p:WindowsAppSDKSelfContained=false
+dotnet build src/AtelierYuu.Ai.Assistant.Desktop/AtelierYuu.Ai.Assistant.Desktop.csproj -p:Platform=x64 -p:WindowsPackageType=None -p:WindowsAppSDKSelfContained=false
 ```
 
 ## 会話と失敗の扱い
@@ -166,9 +166,9 @@ Debug / Release でデータを分離します。下表は Release 用で、Debu
 
 | 対象 | 保存先 |
 | --- | --- |
-| 設定 | `%APPDATA%/Ateliers-Dev/Ai-Assistant/settings.json` |
-| SQLite DB | `%LOCALAPPDATA%/Ateliers-Dev/Ai-Assistant/data/assistant.db` |
-| 診断ログ | `%LOCALAPPDATA%/Ateliers-Dev/Ai-Assistant/logs/` |
+| 設定 | `%APPDATA%/atelier-yuu/Ai-Assistant/settings.json` |
+| SQLite DB | `%LOCALAPPDATA%/atelier-yuu/Ai-Assistant/data/assistant.db` |
+| 診断ログ | `%LOCALAPPDATA%/atelier-yuu/Ai-Assistant/logs/` |
 | 将来のキャッシュ・一時領域 | 同 Local ルートの `cache/`・`temp/`（現在は作成・利用しない） |
 
 設定画面で4種類の固定パスを表示・コピーでき、「開く」で必要な対象フォルダーだけを作成して Explorer を開きます。任意パス設定や DB 編集 UI はありません。設定は最後の選択モデルだけで、不正 JSON は自動上書きせず、修復・削除後に「設定を再読み込み」で復帰します。
@@ -191,9 +191,9 @@ MSIX では `desktop6:FileSystemWriteVirtualization=disabled` と `unvirtualized
 
 ```powershell
 dotnet tool restore
-dotnet ef migrations list --project src/Ateliers.Ai.Assistant.Infrastructure --startup-project src/Ateliers.Ai.Assistant.Infrastructure --no-connect
+dotnet ef migrations list --project src/AtelierYuu.Ai.Assistant.Infrastructure --startup-project src/AtelierYuu.Ai.Assistant.Infrastructure --no-connect
 # スキーマを変更するとき（既存のユーザーデータをバックアップしてから適用する）
-dotnet ef migrations add <MigrationName> --project src/Ateliers.Ai.Assistant.Infrastructure --startup-project src/Ateliers.Ai.Assistant.Infrastructure --output-dir Conversations/Migrations
+dotnet ef migrations add <MigrationName> --project src/AtelierYuu.Ai.Assistant.Infrastructure --startup-project src/AtelierYuu.Ai.Assistant.Infrastructure --output-dir Conversations/Migrations
 ```
 
 通知は Application の `NotificationDto` / `NotificationKind` だけを追加しました。チャットモデルと分け、将来の通知フィードへ日時・種別・見出し・Markdown 原文を渡す契約に限定し、通知配信・Web 収集・Service は実装していません。
@@ -209,7 +209,7 @@ dotnet ef migrations add <MigrationName> --project src/Ateliers.Ai.Assistant.Inf
 | `Desktop/ViewModels/ChatViewModel.Persistence.cs`・`ChatMessageViewModel.cs`・`SettingsViewModel.cs` | 保存状態、確認依頼、復元、設定操作。既存 `ChatViewModel.cs` は編集・送信の確定点と接続 |
 | `Desktop/MainWindow.xaml(.cs)`・`App.xaml.cs`・`Storage/FixedDataFolderOpener.cs` | 画面、ダイアログ、終了待機、DI、固定フォルダー起動 |
 | `Desktop/Package.appxmanifest`・Desktop / Infrastructure の csproj | 書込仮想化設定、EF 依存、Release trimming 設定 |
-| `Desktop/Diagnostics`・`tests/PersistenceTests.cs`・`tests/Verify-Storage*.ps1`・`tests/Verify-ReleaseSettings.ps1` | 生成物・利用者データを区別した保存と実画面検証。テスト C# は既存 `tests/Ateliers.Ai.Assistant.Desktop.Tests/` 内 |
+| `Desktop/Diagnostics`・`tests/PersistenceTests.cs`・`tests/Verify-Storage*.ps1`・`tests/Verify-ReleaseSettings.ps1` | 生成物・利用者データを区別した保存と実画面検証。テスト C# は既存 `tests/AtelierYuu.Ai.Assistant.Desktop.Tests/` 内 |
 | `.gitignore`・`dotnet-tools.json` | DB・補助ファイルの除外と EF ツール固定 |
 
 ## 構成
@@ -220,7 +220,7 @@ dotnet ef migrations add <MigrationName> --project src/Ateliers.Ai.Assistant.Inf
 - `Infrastructure`: `OllamaChatService`。`ateliers-learn-llm` の `HttpClient` / `/api/chat` 呼び出しを移植し、`GET /api/tags` と NDJSON の読み取りを追加しています。JSON のメタデータをソース生成し、既存の trimming 設定に対応します。`DummyChatService` はテスト用です。
 - `Desktop`: View、ViewModel、表示用コンバーター。`App.OnLaunched` で HTTP の所有権・接続先とサービスを構成します。ViewModel は HTTP や Ollama の DTO を参照しません。
 - `ModelManagementViewModel` / `LoadedModelViewModel`: ロード中モデル一覧と手動停止、サイズ・VRAM・量子化形式・ロード期限の表示。既存の `ChatViewModel` と同じ `ChatModelSession` を利用します。
-- `tests/Ateliers.Ai.Assistant.Desktop.Tests`: UI 非依存の ViewModel と偽の HTTP 応答による自動検証。外部テストパッケージ不要の実行プログラムです。
+- `tests/AtelierYuu.Ai.Assistant.Desktop.Tests`: UI 非依存の ViewModel と偽の HTTP 応答による自動検証。外部テストパッケージ不要の実行プログラムです。
 
 依存方向は Core ← Application ← Infrastructure、Desktop → Application / Infrastructure を維持しています。Phase 2 の保存契約は Application、EF Core・JSON・固定パス・制限付きログは Infrastructure、確認ダイアログ・Explorer・保存表示は Desktop に置いています。
 
@@ -265,9 +265,9 @@ Markdown 対応で追加した依存は Desktop の `Markdig` 1.5.0、`HtmlSanit
 ソリューションのビルドとテストは、同じ中間ファイルを利用するため順番に実行してください。
 
 ```powershell
-dotnet build ateliers-ai-assistant.slnx -p:Platform=x64
-dotnet run --project tests/Ateliers.Ai.Assistant.Desktop.Tests
-dotnet run --project tests/Ateliers.Ai.Assistant.Desktop.Tests -c Release
+dotnet build atelier-yuu-ai-assistant.slnx -p:Platform=x64
+dotnet run --project tests/AtelierYuu.Ai.Assistant.Desktop.Tests
+dotnet run --project tests/AtelierYuu.Ai.Assistant.Desktop.Tests -c Release
 ```
 
 テストは `dotnet test` ではなく `dotnet run` で実行します。失敗時は非 0 の終了コードになります。Ollama を起動せずに、選択・空白入力、逐次表示、会話継続、モデル変更、中止・失敗した履歴の除外、部分応答、一覧取得失敗、異常 JSON、UTF-8 分割、未完了ストリーム、接続拒否、タイムアウト、終了時キャンセルを検証できます。
@@ -289,7 +289,7 @@ Phase 2 では実 SQLite・Migration・BLOB・下書き・上書き競合・カ�
 ```powershell
 ./tests/Verify-ReleaseSettings.ps1 -OpenExplorer
 # 通常のユーザー保存先へ GUID 付き検証スレッド2件を作成し、再起動・復元・削除を確認する明示的な検証
-./tests/Verify-StorageDialogs.ps1 -ExecutablePath 'src/Ateliers.Ai.Assistant.Desktop/bin/Release/net8.0-windows10.0.19041.0/win-x64/publish/Ateliers.Ai.Assistant.Desktop.exe'
+./tests/Verify-StorageDialogs.ps1 -ExecutablePath 'src/AtelierYuu.Ai.Assistant.Desktop/bin/Release/net8.0-windows10.0.19041.0/win-x64/publish/AtelierYuu.Ai.Assistant.Desktop.exe'
 ```
 
 後者は作成した検証スレッド2件を最後に削除します。既存の会話は編集・削除しませんが、失敗で検証を中断した場合は GUID 付きの検証スレッドが残る場合があります。
@@ -315,7 +315,7 @@ Phase 2 では実 SQLite・Migration・BLOB・下書き・上書き競合・カ�
 実機のモデル一覧と2ターンの会話を確認する場合は、導入済み・未ロードのモデルを指定します。終了時に検証用モデルをアンロードします。
 
 ```powershell
-dotnet run --project tests/Ateliers.Ai.Assistant.Desktop.Tests -- --ollama-model qwen2.5-coder:3b
+dotnet run --project tests/AtelierYuu.Ai.Assistant.Desktop.Tests -- --ollama-model qwen2.5-coder:3b
 ```
 
 実画面の自動検証は、前述の Unpackaged ビルド後に実行します。**Ollama にロード中モデルがない状態で実行してください。** 指定モデルのロード、会話、停止、モデル切替、通常終了時のアンロードまで検証し、検証用ウィンドウを閉じます。モデルをダウンロードする処理はありません。

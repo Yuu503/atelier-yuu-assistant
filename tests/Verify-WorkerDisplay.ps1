@@ -1,11 +1,11 @@
 param([switch]$Notifications, [switch]$GitHub)
 $ErrorActionPreference = 'Stop'
-$app = Join-Path $PSScriptRoot '../src/Ateliers.Ai.Assistant.Desktop/bin/x64/Debug/net8.0-windows10.0.19041.0/win-x64/Ateliers.Ai.Assistant.Desktop.exe'
-$testRoot = Join-Path $env:TEMP ('ateliers-worker-ui-' + [Guid]::NewGuid().ToString('N'))
-$connectionPath = Join-Path $testRoot 'l/Ateliers-Dev/Ai-Assistant.Debug/worker/endpoint.json'
+$app = Join-Path $PSScriptRoot '../src/AtelierYuu.Ai.Assistant.Desktop/bin/x64/Debug/net8.0-windows10.0.19041.0/win-x64/AtelierYuu.Ai.Assistant.Desktop.exe'
+$testRoot = Join-Path $env:TEMP ('atelier-yuu-worker-ui-' + [Guid]::NewGuid().ToString('N'))
+$connectionPath = Join-Path $testRoot 'l/atelier-yuu/Ai-Assistant.Debug/worker/endpoint.json'
 $workerIdentity = $null
 function Run-Window([string]$mode) {
-    $report = Join-Path $env:TEMP ('ateliers-worker-ui-report-' + [Guid]::NewGuid().ToString('N') + '.txt')
+    $report = Join-Path $env:TEMP ('atelier-yuu-worker-ui-report-' + [Guid]::NewGuid().ToString('N') + '.txt')
     $uiProcess = Start-Process -FilePath $app -WorkingDirectory (Split-Path $app) -WindowStyle Hidden -PassThru -ArgumentList @('--verify-worker-ui', ('"' + $report + '"'), ('"' + $testRoot + '"'), $mode)
     try {
         if (!$uiProcess.WaitForExit(120000)) { throw ('UI verification timed out: ' + $mode) }
@@ -41,6 +41,6 @@ finally {
         if ($null -ne $remaining) { Stop-Process -Id $workerIdentity -Force; $remaining.WaitForExit(10000) | Out-Null }
     }
     $resolved = [IO.Path]::GetFullPath($testRoot)
-    if ([IO.Path]::GetDirectoryName($resolved) -ne [IO.Path]::GetFullPath($env:TEMP).TrimEnd([IO.Path]::DirectorySeparatorChar) -or [IO.Path]::GetFileName($resolved) -notlike 'ateliers-worker-ui-*') { throw 'Unexpected test root' }
+    if ([IO.Path]::GetDirectoryName($resolved) -ne [IO.Path]::GetFullPath($env:TEMP).TrimEnd([IO.Path]::DirectorySeparatorChar) -or [IO.Path]::GetFileName($resolved) -notlike 'atelier-yuu-worker-ui-*') { throw 'Unexpected test root' }
     if (Test-Path -LiteralPath $resolved) { Remove-Item -LiteralPath $resolved -Recurse -Force }
 }

@@ -3,7 +3,7 @@ $ErrorActionPreference = 'Stop'
 Add-Type -AssemblyName System.Drawing
 $repo = [IO.Path]::GetFullPath((Join-Path $PSScriptRoot '..'))
 $source = Join-Path $repo 'assets/branding/icon-1024.png'
-$target = Join-Path $repo 'src/Ateliers.Ai.Assistant.Desktop/Assets'
+$target = Join-Path $repo 'src/AtelierYuu.Ai.Assistant.Desktop/Assets'
 $master = [Drawing.Image]::FromFile($source)
 function Write-BrandImage([string]$name, [int]$width, [int]$height, [int]$iconSize) {
     $bitmap = [Drawing.Bitmap]::new($width, $height, [Drawing.Imaging.PixelFormat]::Format32bppArgb)

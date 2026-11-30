@@ -1,8 +1,8 @@
 param([string]$VisionModel = '')
 $ErrorActionPreference = 'Stop'
 # この明示的な検証だけがクリップボードを一時変更し、終了時に元の全形式を復元する。
-$appPath = Join-Path $PSScriptRoot '../src/Ateliers.Ai.Assistant.Desktop/bin/x64/Debug/net8.0-windows10.0.19041.0/win-x64/Ateliers.Ai.Assistant.Desktop.exe'
-$reportPath = Join-Path $env:TEMP ("ateliers-image-paste-" + [Guid]::NewGuid().ToString('N') + '.txt')
+$appPath = Join-Path $PSScriptRoot '../src/AtelierYuu.Ai.Assistant.Desktop/bin/x64/Debug/net8.0-windows10.0.19041.0/win-x64/AtelierYuu.Ai.Assistant.Desktop.exe'
+$reportPath = Join-Path $env:TEMP ("atelier-yuu-image-paste-" + [Guid]::NewGuid().ToString('N') + '.txt')
 $arguments = @('--verify-image-paste', ('"' + $reportPath + '"'))
 if ($VisionModel) { $arguments += $VisionModel }
 $appProcess = Start-Process -FilePath $appPath -WorkingDirectory (Split-Path $appPath) -WindowStyle Hidden -ArgumentList $arguments -PassThru

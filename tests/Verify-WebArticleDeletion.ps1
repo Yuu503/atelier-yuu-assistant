@@ -2,8 +2,8 @@ param()
 $ErrorActionPreference = 'Stop'
 Add-Type -AssemblyName UIAutomationClient
 Add-Type -AssemblyName UIAutomationTypes
-$appPath = Join-Path $PSScriptRoot '../src/Ateliers.Ai.Assistant.Desktop/bin/x64/Debug/net8.0-windows10.0.19041.0/win-x64/Ateliers.Ai.Assistant.Desktop.exe'
-$deletionRoot = Join-Path $env:TEMP ('ateliers-delete-ui-' + [Guid]::NewGuid().ToString('N'))
+$appPath = Join-Path $PSScriptRoot '../src/AtelierYuu.Ai.Assistant.Desktop/bin/x64/Debug/net8.0-windows10.0.19041.0/win-x64/AtelierYuu.Ai.Assistant.Desktop.exe'
+$deletionRoot = Join-Path $env:TEMP ('atelier-yuu-delete-ui-' + [Guid]::NewGuid().ToString('N'))
 $script:appProcess = $null
 $script:window = $null
 function Find-Id([string]$id) {
@@ -84,6 +84,6 @@ finally {
     if ($null -ne $appProcess) { $appProcess.Refresh(); if (!$appProcess.HasExited) { Stop-Process -Id $appProcess.Id } }
     $resolved = [IO.Path]::GetFullPath($deletionRoot)
     $tempRoot = [IO.Path]::GetFullPath($env:TEMP).TrimEnd([IO.Path]::DirectorySeparatorChar)
-    if ([IO.Path]::GetDirectoryName($resolved) -ne $tempRoot -or [IO.Path]::GetFileName($resolved) -notlike 'ateliers-delete-ui-*') { throw 'Unexpected test storage root' }
+    if ([IO.Path]::GetDirectoryName($resolved) -ne $tempRoot -or [IO.Path]::GetFileName($resolved) -notlike 'atelier-yuu-delete-ui-*') { throw 'Unexpected test storage root' }
     if (Test-Path -LiteralPath $resolved) { Remove-Item -LiteralPath $resolved -Recurse -Force }
 }

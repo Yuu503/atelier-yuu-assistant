@@ -1,9 +1,9 @@
 param()
 $ErrorActionPreference = 'Stop'
-$appPath = Join-Path $PSScriptRoot '../src/Ateliers.Ai.Assistant.Desktop/bin/x64/Debug/net8.0-windows10.0.19041.0/win-x64/Ateliers.Ai.Assistant.Desktop.exe'
-$storageRoot = Join-Path $env:TEMP ('ateliers-storage-ui-' + [Guid]::NewGuid().ToString('N'))
+$appPath = Join-Path $PSScriptRoot '../src/AtelierYuu.Ai.Assistant.Desktop/bin/x64/Debug/net8.0-windows10.0.19041.0/win-x64/AtelierYuu.Ai.Assistant.Desktop.exe'
+$storageRoot = Join-Path $env:TEMP ('atelier-yuu-storage-ui-' + [Guid]::NewGuid().ToString('N'))
 foreach ($stage in @('create', 'resume')) {
-    $reportPath = Join-Path $env:TEMP ('ateliers-storage-' + [Guid]::NewGuid().ToString('N') + '.txt')
+    $reportPath = Join-Path $env:TEMP ('atelier-yuu-storage-' + [Guid]::NewGuid().ToString('N') + '.txt')
     $arguments = @('--verify-storage', ('"' + $reportPath + '"'), ('"' + $storageRoot + '"'), $stage)
     $appProcess = Start-Process -FilePath $appPath -WorkingDirectory (Split-Path $appPath) -WindowStyle Hidden -ArgumentList $arguments -PassThru
     try {
@@ -21,5 +21,5 @@ foreach ($stage in @('create', 'resume')) {
 # テストで生成した一意の一時ルートだけを削除する。ユーザーの AppData は使わない。
 $resolvedStorageRoot = [IO.Path]::GetFullPath($storageRoot)
 $resolvedTempRoot = [IO.Path]::GetFullPath($env:TEMP).TrimEnd([IO.Path]::DirectorySeparatorChar)
-if ([IO.Path]::GetDirectoryName($resolvedStorageRoot) -ne $resolvedTempRoot -or [IO.Path]::GetFileName($resolvedStorageRoot) -notlike 'ateliers-storage-ui-*') { throw 'Unexpected temporary storage root' }
+if ([IO.Path]::GetDirectoryName($resolvedStorageRoot) -ne $resolvedTempRoot -or [IO.Path]::GetFileName($resolvedStorageRoot) -notlike 'atelier-yuu-storage-ui-*') { throw 'Unexpected temporary storage root' }
 if (Test-Path -LiteralPath $resolvedStorageRoot) { Remove-Item -LiteralPath $resolvedStorageRoot -Recurse -Force }

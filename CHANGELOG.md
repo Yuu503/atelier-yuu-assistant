@@ -10,7 +10,7 @@ Phase 7 MVP と最大4件の独立画面監視を維持し、第二段階の一�
 
 - 共通の `assets/branding/app.ico` を Desktop / Worker の EXE、Desktop ウィンドウ、監視対象選択ウィンドウ、監視トレイへ適用。
 - 既存パッケージの正方形・横長ロゴとスプラッシュ画像を第二段階素材に更新。パッケージ ID、署名用 Publisher、起動登録、権限は維持。
-- 製品名を Ateliers AI Assistant に統一。製品版を 0.7.0、Assembly / File / Win32 マニフェスト / 既存 MSIX 版を 0.7.0.0 に整合。Worker の実装版を共通の Assembly 版から取得し、既存の同版確認を維持。
+- 製品名を atelier-yuu AI Assistant に統一。製品版を 0.7.0、Assembly / File / Win32 マニフェスト / 既存 MSIX 版を 0.7.0.0 に整合。Worker の実装版を共通の Assembly 版から取得し、既存の同版確認を維持。
 - Debug のウィンドウ・パッケージ表示名を識別可能にした。Company は既存 Publisher の yuuko に合わせ、新しい著作権名義は追加していない。
 - README、[素材差し替え手順](docs/features/branding-and-release.md)、検証スクリプトを追加・更新。
 
@@ -38,10 +38,10 @@ Debug MSIX 生成時に `mspdbcmf.exe` 不在による警告が1件あります�
 ### 再確認コマンド
 
 ```powershell
-dotnet build src/Ateliers.Ai.Assistant.Desktop/Ateliers.Ai.Assistant.Desktop.csproj -c Debug -p:Platform=x64 -p:WindowsPackageType=None -p:WindowsAppSDKSelfContained=false
-dotnet build src/Ateliers.Ai.Assistant.Desktop/Ateliers.Ai.Assistant.Desktop.csproj -c Release -p:Platform=x64 -p:WindowsPackageType=None -p:WindowsAppSDKSelfContained=false
-dotnet run --project tests/Ateliers.Ai.Assistant.Desktop.Tests -c Debug
-dotnet run --project tests/Ateliers.Ai.Assistant.Desktop.Tests -c Release
+dotnet build src/AtelierYuu.Ai.Assistant.Desktop/AtelierYuu.Ai.Assistant.Desktop.csproj -c Debug -p:Platform=x64 -p:WindowsPackageType=None -p:WindowsAppSDKSelfContained=false
+dotnet build src/AtelierYuu.Ai.Assistant.Desktop/AtelierYuu.Ai.Assistant.Desktop.csproj -c Release -p:Platform=x64 -p:WindowsPackageType=None -p:WindowsAppSDKSelfContained=false
+dotnet run --project tests/AtelierYuu.Ai.Assistant.Desktop.Tests -c Debug
+dotnet run --project tests/AtelierYuu.Ai.Assistant.Desktop.Tests -c Release
 pwsh -File tests/Verify-Branding.ps1 -Configuration Debug
 pwsh -File tests/Verify-Branding.ps1 -Configuration Release
 pwsh -File tests/Verify-Branding.ps1 -Configuration Release -DesktopDirectory artifacts/mvp-0.7.0

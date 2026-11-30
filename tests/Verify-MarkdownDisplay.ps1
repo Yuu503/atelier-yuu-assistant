@@ -1,7 +1,7 @@
 $ErrorActionPreference = 'Stop'
 # Unpackaged / Debug / x64 ビルド後に実行。Ollama は起動・停止・呼び出ししない。
-$appPath = Join-Path $PSScriptRoot '../src/Ateliers.Ai.Assistant.Desktop/bin/x64/Debug/net8.0-windows10.0.19041.0/win-x64/Ateliers.Ai.Assistant.Desktop.exe'
-$reportPath = Join-Path $env:TEMP ("ateliers-markdown-" + [Guid]::NewGuid().ToString('N') + '.txt')
+$appPath = Join-Path $PSScriptRoot '../src/AtelierYuu.Ai.Assistant.Desktop/bin/x64/Debug/net8.0-windows10.0.19041.0/win-x64/AtelierYuu.Ai.Assistant.Desktop.exe'
+$reportPath = Join-Path $env:TEMP ("atelier-yuu-markdown-" + [Guid]::NewGuid().ToString('N') + '.txt')
 $appProcess = Start-Process -FilePath $appPath -WorkingDirectory (Split-Path $appPath) -WindowStyle Hidden -ArgumentList @('--verify-markdown', ('"' + $reportPath + '"')) -PassThru
 try {
     if (!$appProcess.WaitForExit(45000)) { throw 'Markdown display verification timed out' }

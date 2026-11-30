@@ -1,0 +1,15 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+  <Import Project="..\..\build\BrandAssets.props" />
+  <PropertyGroup>
+    <TargetFramework>net8.0-windows10.0.19041.0</TargetFramework>
+    <OutputType>WinExe</OutputType>
+    <AssemblyTitle>atelier-yuu AI Assistant Worker</AssemblyTitle>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <PublishTrimmed>false</PublishTrimmed>
+    <!-- Desktop からはビルド順序・同梱だけを参照し、実行可能アセンブリをロードしない。 -->
+    <ShouldBeValidatedAsExecutableReference>false</ShouldBeValidatedAsExecutableReference>
+  </PropertyGroup>
+  <ItemGroup><ProjectReference Include="../AtelierYuu.Ai.Assistant.Infrastructure/AtelierYuu.Ai.Assistant.Infrastructure.csproj" /></ItemGroup>
+  <ItemGroup><ProjectReference Include="../AtelierYuu.Ai.Assistant.Windows/AtelierYuu.Ai.Assistant.Windows.csproj" /></ItemGroup>
+</Project>

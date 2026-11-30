@@ -4,7 +4,7 @@ param(
 )
 $ErrorActionPreference = 'Stop'
 $repo = [IO.Path]::GetFullPath((Join-Path $PSScriptRoot '..'))
-if (!$DesktopDirectory) { $DesktopDirectory = Join-Path $repo ('src/Ateliers.Ai.Assistant.Desktop/bin/x64/'+$Configuration+'/net8.0-windows10.0.19041.0/win-x64') }
+if (!$DesktopDirectory) { $DesktopDirectory = Join-Path $repo ('src/AtelierYuu.Ai.Assistant.Desktop/bin/x64/'+$Configuration+'/net8.0-windows10.0.19041.0/win-x64') }
 if (![IO.Path]::IsPathRooted($DesktopDirectory)) {
     $DesktopDirectory = Join-Path (Get-Location).Path $DesktopDirectory
 }
@@ -56,13 +56,13 @@ foreach ($hostName in @('Desktop','Worker')) {
     $runtimeIcon = Join-Path $folder 'Assets/Branding/app.ico'
     Assert-Check ((Get-FileHash -LiteralPath $runtimeIcon -Algorithm SHA256).Hash -eq $sourceHash) ($hostName+' runtime ICO is deployed unchanged')
     foreach ($extension in @('exe','dll')) {
-        $binary = Join-Path $folder ('Ateliers.Ai.Assistant.'+$hostName+'.'+$extension)
+        $binary = Join-Path $folder ('AtelierYuu.Ai.Assistant.'+$hostName+'.'+$extension)
         $info = [Diagnostics.FileVersionInfo]::GetVersionInfo($binary)
         Assert-Check ($info.FileVersion -eq $expectedVersion+'.0' -and $info.ProductVersion.StartsWith($expectedVersion)) ($hostName+' '+$extension+' version '+$expectedVersion)
-        Assert-Check ($info.ProductName -eq 'Ateliers AI Assistant' -and $info.CompanyName -eq 'yuuko') ($hostName+' '+$extension+' product and publisher metadata')
+        Assert-Check ($info.ProductName -eq 'atelier-yuu AI Assistant' -and $info.CompanyName -eq 'yuuko') ($hostName+' '+$extension+' product and publisher metadata')
     }
     $large=[IntPtr]::Zero; $small=[IntPtr]::Zero
-    $exe=Join-Path $folder ('Ateliers.Ai.Assistant.'+$hostName+'.exe')
+    $exe=Join-Path $folder ('AtelierYuu.Ai.Assistant.'+$hostName+'.exe')
     try {
         Assert-Check ([BrandingNativeVerification]::ExtractIconEx($exe,0,[ref]$large,[ref]$small,1) -gt 0) ($hostName+' EXE has an extractable Windows icon')
         Assert-IconPixels $large ($hostName+' large')
@@ -78,14 +78,14 @@ $expectedSizes = @{
     'Wide310x150Logo.scale-200.png'=@(620,300); 'SplashScreen.scale-200.png'=@(1240,600); 'LockScreenLogo.scale-200.png'=@(48,48)
 }
 foreach ($name in $expectedSizes.Keys) {
-    $png = [Drawing.Image]::FromFile((Join-Path $repo ('src/Ateliers.Ai.Assistant.Desktop/Assets/'+$name)))
+    $png = [Drawing.Image]::FromFile((Join-Path $repo ('src/AtelierYuu.Ai.Assistant.Desktop/Assets/'+$name)))
     try { Assert-Check ($png.Width -eq $expectedSizes[$name][0] -and $png.Height -eq $expectedSizes[$name][1]) ('existing package asset dimensions: '+$name) } finally { $png.Dispose() }
 }
 foreach ($name in @('Package.appxmanifest','Package.Debug.appxmanifest')) {
-    $manifest = [xml](Get-Content -LiteralPath (Join-Path $repo ('src/Ateliers.Ai.Assistant.Desktop/'+$name)) -Raw)
+    $manifest = [xml](Get-Content -LiteralPath (Join-Path $repo ('src/AtelierYuu.Ai.Assistant.Desktop/'+$name)) -Raw)
     Assert-Check ($manifest.Package.Identity.Version -eq $expectedVersion+'.0') ($name+' version matches the shared build version')
     Assert-Check ($manifest.Package.Identity.Publisher -eq 'CN=yuuko') ($name+' signing identity is preserved')
 }
-$win32 = [xml](Get-Content -LiteralPath (Join-Path $repo 'src/Ateliers.Ai.Assistant.Desktop/app.manifest') -Raw)
+$win32 = [xml](Get-Content -LiteralPath (Join-Path $repo 'src/AtelierYuu.Ai.Assistant.Desktop/app.manifest') -Raw)
 Assert-Check ($win32.assembly.assemblyIdentity.version -eq $expectedVersion+'.0') 'Win32 manifest version matches the shared build version'
 Write-Output ('PASS: '+$Configuration+' branding verification complete: '+$DesktopDirectory)

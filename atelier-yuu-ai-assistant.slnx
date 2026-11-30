@@ -1,0 +1,19 @@
+<Solution>
+  <Configurations>
+    <Platform Name="ARM64" />
+    <Platform Name="x64" />
+    <Platform Name="x86" />
+  </Configurations>
+  <Project Path="src/AtelierYuu.Ai.Assistant.Core/AtelierYuu.Ai.Assistant.Core.csproj" />
+  <Project Path="src/AtelierYuu.Ai.Assistant.Application/AtelierYuu.Ai.Assistant.Application.csproj" />
+  <Project Path="src/AtelierYuu.Ai.Assistant.Infrastructure/AtelierYuu.Ai.Assistant.Infrastructure.csproj" />
+  <Project Path="src/AtelierYuu.Ai.Assistant.Windows/AtelierYuu.Ai.Assistant.Windows.csproj" />
+  <Project Path="src/AtelierYuu.Ai.Assistant.Worker/AtelierYuu.Ai.Assistant.Worker.csproj" />
+  <Project Path="tests/AtelierYuu.Ai.Assistant.Desktop.Tests/AtelierYuu.Ai.Assistant.Desktop.Tests.csproj" />
+  <Project Path="src/AtelierYuu.Ai.Assistant.Desktop/AtelierYuu.Ai.Assistant.Desktop.csproj">
+    <Platform Solution="*|ARM64" Project="ARM64" />
+    <Platform Solution="*|x64" Project="x64" />
+    <Platform Solution="*|x86" Project="x86" />
+    <Deploy />
+  </Project>
+</Solution>

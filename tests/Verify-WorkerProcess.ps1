@@ -1,8 +1,8 @@
 ﻿param()
 $ErrorActionPreference = 'Stop'
-$workerExe = Join-Path $PSScriptRoot '../src/Ateliers.Ai.Assistant.Desktop/bin/x64/Debug/net8.0-windows10.0.19041.0/win-x64/Worker/Ateliers.Ai.Assistant.Worker.exe'
-$testRoot = Join-Path $env:TEMP ('ateliers-worker-process-' + [Guid]::NewGuid().ToString('N'))
-$connectionPath = Join-Path $testRoot 'l/Ateliers-Dev/Ai-Assistant.Debug/worker/endpoint.json'
+$workerExe = Join-Path $PSScriptRoot '../src/AtelierYuu.Ai.Assistant.Desktop/bin/x64/Debug/net8.0-windows10.0.19041.0/win-x64/Worker/AtelierYuu.Ai.Assistant.Worker.exe'
+$testRoot = Join-Path $env:TEMP ('atelier-yuu-worker-process-' + [Guid]::NewGuid().ToString('N'))
+$connectionPath = Join-Path $testRoot 'l/atelier-yuu/Ai-Assistant.Debug/worker/endpoint.json'
 $script:workerProcess = $null
 $script:endpoint = $null
 function Wait-For([scriptblock]$check, [string]$description) {
@@ -35,7 +35,7 @@ function Expect-Status([int]$status, [hashtable]$parameters) {
     throw ('Expected HTTP ' + $status)
 }
 try {
-    $orphanOwner = Join-Path $testRoot ('l/Ateliers-Dev/Ai-Assistant.Debug/temp/v1/' + [Guid]::NewGuid().ToString('N'))
+    $orphanOwner = Join-Path $testRoot ('l/atelier-yuu/Ai-Assistant.Debug/temp/v1/' + [Guid]::NewGuid().ToString('N'))
     $orphanWork = Join-Path $orphanOwner 'work'
     [IO.Directory]::CreateDirectory($orphanWork) | Out-Null
     $orphanPayload = Join-Path $orphanWork ([Guid]::NewGuid().ToString('N') + '.part')
@@ -90,7 +90,7 @@ try {
     Wait-For { @(Api GET notifications).Count -eq 10 } 'deleted feed entries collected as new'
     if (@(Api GET notifications | Where-Object { $ids -contains $_.notification.id }).Count -ne 0) { throw 'Deleted IDs were reused' }
     Write-Output 'PASS: auto-load policy, forced-process recovery, durable deduplication and delete/recollect through authenticated API'
-    $logFiles = Get-ChildItem -LiteralPath (Join-Path $testRoot 'l/Ateliers-Dev/Ai-Assistant.Debug/logs') -Filter '*.log'
+    $logFiles = Get-ChildItem -LiteralPath (Join-Path $testRoot 'l/atelier-yuu/Ai-Assistant.Debug/logs') -Filter '*.log'
     foreach ($file in $logFiles) { if ([IO.File]::ReadAllText($file.FullName).Contains($endpoint.token)) { throw 'Secret token leaked into logs' } }
     $null = Api POST shutdown @{}
     if (!$workerProcess.WaitForExit(15000)) { throw 'Graceful Worker shutdown timed out' }
@@ -99,6 +99,6 @@ try {
 finally {
     if ($null -ne $workerProcess) { $workerProcess.Refresh(); if (!$workerProcess.HasExited) { Stop-Process -Id $workerProcess.Id -Force; $workerProcess.WaitForExit(10000) | Out-Null } }
     $resolved = [IO.Path]::GetFullPath($testRoot)
-    if ([IO.Path]::GetDirectoryName($resolved) -ne [IO.Path]::GetFullPath($env:TEMP).TrimEnd([IO.Path]::DirectorySeparatorChar) -or [IO.Path]::GetFileName($resolved) -notlike 'ateliers-worker-process-*') { throw 'Unexpected test root' }
+    if ([IO.Path]::GetDirectoryName($resolved) -ne [IO.Path]::GetFullPath($env:TEMP).TrimEnd([IO.Path]::DirectorySeparatorChar) -or [IO.Path]::GetFileName($resolved) -notlike 'atelier-yuu-worker-process-*') { throw 'Unexpected test root' }
     if (Test-Path -LiteralPath $resolved) { Remove-Item -LiteralPath $resolved -Recurse -Force }
 }

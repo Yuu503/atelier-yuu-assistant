@@ -2,7 +2,7 @@ param([string]$ExecutablePath = '', [switch]$OpenExplorer, [ValidateSet('Debug',
 $ErrorActionPreference = 'Stop'
 Add-Type -AssemblyName UIAutomationClient
 Add-Type -AssemblyName UIAutomationTypes
-if (!$ExecutablePath) { $ExecutablePath = Join-Path $PSScriptRoot '../src/Ateliers.Ai.Assistant.Desktop/bin/Release/net8.0-windows10.0.19041.0/win-x64/publish/Ateliers.Ai.Assistant.Desktop.exe' }
+if (!$ExecutablePath) { $ExecutablePath = Join-Path $PSScriptRoot '../src/AtelierYuu.Ai.Assistant.Desktop/bin/Release/net8.0-windows10.0.19041.0/win-x64/publish/AtelierYuu.Ai.Assistant.Desktop.exe' }
 $appProcess = Start-Process -FilePath $ExecutablePath -WorkingDirectory (Split-Path $ExecutablePath) -WindowStyle Hidden -PassThru
 $script:window = $null
 $openedExplorer = $null
@@ -32,8 +32,8 @@ try {
     $applicationDirectory = if ($ExpectedEnvironment -eq 'Debug') { 'Ai-Assistant.Debug' } else { 'Ai-Assistant' }
     $expectedLabel = if ($ExpectedEnvironment -eq 'Debug') { 'Debug（開発用データ）' } else { 'Release（通常利用データ）' }
     if ($null -eq (Find-ReleaseName $expectedLabel)) { throw 'Storage environment label differs from build configuration' }
-    $roaming = Join-Path ([Environment]::GetFolderPath('ApplicationData')) ('Ateliers-Dev/' + $applicationDirectory)
-    $local = Join-Path ([Environment]::GetFolderPath('LocalApplicationData')) ('Ateliers-Dev/' + $applicationDirectory)
+    $roaming = Join-Path ([Environment]::GetFolderPath('ApplicationData')) ('atelier-yuu/' + $applicationDirectory)
+    $local = Join-Path ([Environment]::GetFolderPath('LocalApplicationData')) ('atelier-yuu/' + $applicationDirectory)
     foreach ($expected in @($roaming, $local, (Join-Path $local 'data'), (Join-Path $local 'logs'))) { if ($expected -notin $displayed) { throw 'Published path binding mismatch' } }
     Write-Output ('PASS: ' + $ExpectedEnvironment + ' window, visible environment, settings commands, and all fixed path bindings')
     if ($OpenExplorer) {

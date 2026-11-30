@@ -1,7 +1,7 @@
 ﻿param()
 $ErrorActionPreference = 'Stop'
-$appPath = Join-Path $PSScriptRoot '../src/Ateliers.Ai.Assistant.Desktop/bin/x64/Debug/net8.0-windows10.0.19041.0/win-x64/Ateliers.Ai.Assistant.Desktop.exe'
-$testRoot = Join-Path $env:TEMP ('ateliers-ui-layout-' + [Guid]::NewGuid().ToString('N'))
+$appPath = Join-Path $PSScriptRoot '../src/AtelierYuu.Ai.Assistant.Desktop/bin/x64/Debug/net8.0-windows10.0.19041.0/win-x64/AtelierYuu.Ai.Assistant.Desktop.exe'
+$testRoot = Join-Path $env:TEMP ('atelier-yuu-ui-layout-' + [Guid]::NewGuid().ToString('N'))
 $outputPath = [IO.Path]::GetFullPath((Join-Path $PSScriptRoot '../artifacts/ui-refactoring'))
 [IO.Directory]::CreateDirectory($testRoot) | Out-Null
 [IO.Directory]::CreateDirectory($outputPath) | Out-Null
@@ -105,6 +105,6 @@ finally {
     $uiProcess.Refresh()
     if (!$uiProcess.HasExited) { Stop-Process -Id $uiProcess.Id -Force; $uiProcess.WaitForExit(5000) | Out-Null }
     $resolved = [IO.Path]::GetFullPath($testRoot)
-    if ([IO.Path]::GetDirectoryName($resolved) -ne [IO.Path]::GetFullPath($env:TEMP).TrimEnd([IO.Path]::DirectorySeparatorChar) -or [IO.Path]::GetFileName($resolved) -notlike 'ateliers-ui-layout-*') { throw 'Unexpected test directory' }
+    if ([IO.Path]::GetDirectoryName($resolved) -ne [IO.Path]::GetFullPath($env:TEMP).TrimEnd([IO.Path]::DirectorySeparatorChar) -or [IO.Path]::GetFileName($resolved) -notlike 'atelier-yuu-ui-layout-*') { throw 'Unexpected test directory' }
     if (Test-Path -LiteralPath $resolved) { Remove-Item -LiteralPath $resolved -Recurse -Force }
 }

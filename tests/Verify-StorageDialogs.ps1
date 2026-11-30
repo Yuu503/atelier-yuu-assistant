@@ -2,9 +2,9 @@ param([string]$ExecutablePath = '', [ValidateSet('Debug', 'Release')][string]$Ex
 $ErrorActionPreference = 'Stop'
 Add-Type -AssemblyName UIAutomationClient
 Add-Type -AssemblyName UIAutomationTypes
-$appPath = Join-Path $PSScriptRoot '../src/Ateliers.Ai.Assistant.Desktop/bin/x64/Debug/net8.0-windows10.0.19041.0/win-x64/Ateliers.Ai.Assistant.Desktop.exe'
+$appPath = Join-Path $PSScriptRoot '../src/AtelierYuu.Ai.Assistant.Desktop/bin/x64/Debug/net8.0-windows10.0.19041.0/win-x64/AtelierYuu.Ai.Assistant.Desktop.exe'
 if ($ExecutablePath) { $appPath = (Resolve-Path -LiteralPath $ExecutablePath).Path }
-$storageRoot = Join-Path $env:TEMP ('ateliers-storage-dialogs-' + [Guid]::NewGuid().ToString('N'))
+$storageRoot = Join-Path $env:TEMP ('atelier-yuu-storage-dialogs-' + [Guid]::NewGuid().ToString('N'))
 $titleSuffix = [Guid]::NewGuid().ToString('N')
 $firstTitle = 'UI 保存検証 ' + $titleSuffix
 $exitTitle = 'UI 終了検証 ' + $titleSuffix
@@ -83,8 +83,8 @@ try {
         $applicationDirectory = if ($ExpectedEnvironment -eq 'Debug') { 'Ai-Assistant.Debug' } else { 'Ai-Assistant' }
         $expectedLabel = if ($ExpectedEnvironment -eq 'Debug') { 'Debug（開発用データ）' } else { 'Release（通常利用データ）' }
         if ($null -eq (Find-Name $expectedLabel)) { throw 'Storage environment label missing' }
-        $roaming = Join-Path ([Environment]::GetFolderPath('ApplicationData')) ('Ateliers-Dev/' + $applicationDirectory)
-        $local = Join-Path ([Environment]::GetFolderPath('LocalApplicationData')) ('Ateliers-Dev/' + $applicationDirectory)
+        $roaming = Join-Path ([Environment]::GetFolderPath('ApplicationData')) ('atelier-yuu/' + $applicationDirectory)
+        $local = Join-Path ([Environment]::GetFolderPath('LocalApplicationData')) ('atelier-yuu/' + $applicationDirectory)
         foreach ($expected in @($roaming, $local, (Join-Path $local 'data'), (Join-Path $local 'logs'))) {
             if ($expected -notin $pathValues) { throw 'Published fixed path differs from displayed path' }
         }
@@ -122,5 +122,5 @@ finally {
     }
 }
 $resolvedRoot = [IO.Path]::GetFullPath($storageRoot)
-if ([IO.Path]::GetDirectoryName($resolvedRoot) -ne [IO.Path]::GetFullPath($env:TEMP).TrimEnd([IO.Path]::DirectorySeparatorChar) -or [IO.Path]::GetFileName($resolvedRoot) -notlike 'ateliers-storage-dialogs-*') { throw 'Unexpected cleanup root' }
+if ([IO.Path]::GetDirectoryName($resolvedRoot) -ne [IO.Path]::GetFullPath($env:TEMP).TrimEnd([IO.Path]::DirectorySeparatorChar) -or [IO.Path]::GetFileName($resolvedRoot) -notlike 'atelier-yuu-storage-dialogs-*') { throw 'Unexpected cleanup root' }
 if (Test-Path -LiteralPath $resolvedRoot) { Remove-Item -LiteralPath $resolvedRoot -Recurse -Force }

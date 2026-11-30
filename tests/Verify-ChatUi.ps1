@@ -9,9 +9,9 @@ $alternative = @((Invoke-RestMethod -Uri 'http://localhost:11434/api/tags' -Time
     Where-Object { $_.name -ne $Model -and $_.name -notin $initialRunning } | ForEach-Object { $_.name }) | Select-Object -First 1
 
 # 先に README の Unpackaged ビルドを実行する。指定モデルを導入済みの Ollama が必要。
-$appPath = Join-Path $PSScriptRoot '../src/Ateliers.Ai.Assistant.Desktop/bin/x64/Debug/net8.0-windows10.0.19041.0/win-x64/Ateliers.Ai.Assistant.Desktop.exe'
+$appPath = Join-Path $PSScriptRoot '../src/AtelierYuu.Ai.Assistant.Desktop/bin/x64/Debug/net8.0-windows10.0.19041.0/win-x64/AtelierYuu.Ai.Assistant.Desktop.exe'
 if ($ExecutablePath) { $appPath = (Resolve-Path -LiteralPath $ExecutablePath).Path }
-$uiProfileRoot = Join-Path $env:TEMP ('ateliers-live-ui-' + [Guid]::NewGuid().ToString('N'))
+$uiProfileRoot = Join-Path $env:TEMP ('atelier-yuu-live-ui-' + [Guid]::NewGuid().ToString('N'))
 $startArguments = @{ FilePath = $appPath; WorkingDirectory = (Split-Path $appPath); WindowStyle = 'Hidden'; PassThru = $true }
 if (!$ExecutablePath) { $startArguments.ArgumentList = @('--verify-storage-interactive-live', ('"' + $uiProfileRoot + '"')) }
 $appProcess = Start-Process @startArguments
@@ -59,7 +59,7 @@ try {
         if ($appProcess.HasExited) { throw "Application exited: $($appProcess.ExitCode)" }
         $script:window = [System.Windows.Automation.AutomationElement]::RootElement.FindFirst(
             [System.Windows.Automation.TreeScope]::Children, $processCondition)
-        return $null -ne $window -and $window.Current.Name -eq 'Ateliers AI Assistant'
+        return $null -ne $window -and $window.Current.Name -eq 'atelier-yuu AI Assistant'
     } 'Chat window did not open. Check Windows App Runtime / build settings.' 10
     $combo = Find-Named $window 'モデル'
     $sendButton = Find-Named $window '送信'
@@ -177,6 +177,6 @@ finally {
         if (!$appProcess.WaitForExit(8000)) { Stop-Process -Id $appProcess.Id }
     }
     $resolvedProfile = [IO.Path]::GetFullPath($uiProfileRoot)
-    if ([IO.Path]::GetDirectoryName($resolvedProfile) -ne [IO.Path]::GetFullPath($env:TEMP).TrimEnd([IO.Path]::DirectorySeparatorChar) -or [IO.Path]::GetFileName($resolvedProfile) -notlike 'ateliers-live-ui-*') { throw 'Unexpected live UI verification profile' }
+    if ([IO.Path]::GetDirectoryName($resolvedProfile) -ne [IO.Path]::GetFullPath($env:TEMP).TrimEnd([IO.Path]::DirectorySeparatorChar) -or [IO.Path]::GetFileName($resolvedProfile) -notlike 'atelier-yuu-live-ui-*') { throw 'Unexpected live UI verification profile' }
     if (Test-Path -LiteralPath $resolvedProfile) { Remove-Item -LiteralPath $resolvedProfile -Recurse -Force }
 }

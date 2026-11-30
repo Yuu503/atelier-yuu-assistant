@@ -1,10 +1,10 @@
 param()
 $ErrorActionPreference = 'Stop'
-$appPath = Join-Path $PSScriptRoot '../src/Ateliers.Ai.Assistant.Desktop/bin/x64/Debug/net8.0-windows10.0.19041.0/win-x64/Ateliers.Ai.Assistant.Desktop.exe'
-$webRoot = Join-Path $env:TEMP ('ateliers-web-ui-' + [Guid]::NewGuid().ToString('N'))
+$appPath = Join-Path $PSScriptRoot '../src/AtelierYuu.Ai.Assistant.Desktop/bin/x64/Debug/net8.0-windows10.0.19041.0/win-x64/AtelierYuu.Ai.Assistant.Desktop.exe'
+$webRoot = Join-Path $env:TEMP ('atelier-yuu-web-ui-' + [Guid]::NewGuid().ToString('N'))
 try {
     foreach ($stage in @('create', 'resume')) {
-        $reportPath = Join-Path $env:TEMP ('ateliers-web-report-' + [Guid]::NewGuid().ToString('N') + '.txt')
+        $reportPath = Join-Path $env:TEMP ('atelier-yuu-web-report-' + [Guid]::NewGuid().ToString('N') + '.txt')
         $arguments = @('--verify-web', ('"' + $reportPath + '"'), ('"' + $webRoot + '"'), $stage)
         $appProcess = Start-Process -FilePath $appPath -WorkingDirectory (Split-Path $appPath) -WindowStyle Hidden -ArgumentList $arguments -PassThru
         try {
@@ -23,6 +23,6 @@ try {
 finally {
     $resolved = [IO.Path]::GetFullPath($webRoot)
     $tempRoot = [IO.Path]::GetFullPath($env:TEMP).TrimEnd([IO.Path]::DirectorySeparatorChar)
-    if ([IO.Path]::GetDirectoryName($resolved) -ne $tempRoot -or [IO.Path]::GetFileName($resolved) -notlike 'ateliers-web-ui-*') { throw 'Unexpected temporary root' }
+    if ([IO.Path]::GetDirectoryName($resolved) -ne $tempRoot -or [IO.Path]::GetFileName($resolved) -notlike 'atelier-yuu-web-ui-*') { throw 'Unexpected temporary root' }
     if (Test-Path -LiteralPath $resolved) { Remove-Item -LiteralPath $resolved -Recurse -Force }
 }

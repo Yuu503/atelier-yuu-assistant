@@ -1,0 +1,10 @@
+{
+  "profiles": {
+    "atelier-yuu-ai-assistant (Package)": {
+      "commandName": "MsixPackage"
+    },
+    "atelier-yuu-ai-assistant (Unpackaged)": {
+      "commandName": "Project"
+    }
+  }
+}

@@ -1,9 +1,9 @@
 param([string]$Model='gemma3:4b',[string]$SecondModel='qwen3.5:4b',[switch]$Single)
 $ErrorActionPreference='Stop'
-$appPath=[IO.Path]::GetFullPath((Join-Path $PSScriptRoot '../src/Ateliers.Ai.Assistant.Desktop/bin/x64/Debug/net8.0-windows10.0.19041.0/win-x64/Ateliers.Ai.Assistant.Desktop.exe'))
-$workerPath=Join-Path (Split-Path $appPath) 'Worker/Ateliers.Ai.Assistant.Worker.exe'
-$testRoot=Join-Path $env:TEMP ('ateliers-multi-native-'+[guid]::NewGuid().ToString('N'));$reportPath=$testRoot+'.txt'
-$endpointPath=Join-Path $testRoot 'l/Ateliers-Dev/Ai-Assistant.Debug/worker/endpoint.json'
+$appPath=[IO.Path]::GetFullPath((Join-Path $PSScriptRoot '../src/AtelierYuu.Ai.Assistant.Desktop/bin/x64/Debug/net8.0-windows10.0.19041.0/win-x64/AtelierYuu.Ai.Assistant.Desktop.exe'))
+$workerPath=Join-Path (Split-Path $appPath) 'Worker/AtelierYuu.Ai.Assistant.Worker.exe'
+$testRoot=Join-Path $env:TEMP ('atelier-yuu-multi-native-'+[guid]::NewGuid().ToString('N'));$reportPath=$testRoot+'.txt'
+$endpointPath=Join-Path $testRoot 'l/atelier-yuu/Ai-Assistant.Debug/worker/endpoint.json'
 $script:worker=$null;$script:endpoint=$null;$script:picker=$null;$clients=@();$report=[Collections.Generic.List[string]]::new()
 function Check([bool]$value,[string]$text){if(!$value){throw $text};$report.Add('PASS: '+$text);Write-Output ('PASS: '+$text)}
 function Wait-For([scriptblock]$condition,[string]$text,[int]$seconds=120){$until=[DateTime]::UtcNow.AddSeconds($seconds);do{if(&$condition){return};Start-Sleep -Milliseconds 200}while([DateTime]::UtcNow -lt $until);throw ('Timed out: '+$text)}
@@ -25,7 +25,7 @@ function Open-Picker($id){
  [MultiMonitorNative]::SetForegroundWindow([intptr]$pickerOwner.handle)|Out-Null
  Start-Sleep -Milliseconds 200
  $null=Api POST ('monitors/'+$id+'/pick')
- $pickerCondition=[System.Windows.Automation.PropertyCondition]::new([System.Windows.Automation.AutomationElement]::NameProperty,('Ateliers Phase 7 verification '+$worker.Id+' でキャプチャ'))
+ $pickerCondition=[System.Windows.Automation.PropertyCondition]::new([System.Windows.Automation.AutomationElement]::NameProperty,('atelier-yuu Phase 7 verification '+$worker.Id+' でキャプチャ'))
  Wait-For {
   $state=Status $id
   if(!$state.picking -and $state.error){throw ('Picker failed: '+$state.error)}
@@ -34,10 +34,10 @@ function Open-Picker($id){
   };return $false
  } 'Picker controls ready' 30
 }
-function Select-TestTarget($id){Open-Picker $id;Wait-For {$script:card=$picker.FindFirst([System.Windows.Automation.TreeScope]::Descendants,[System.Windows.Automation.PropertyCondition]::new([System.Windows.Automation.AutomationElement]::NameProperty,'Ateliers Phase 7 capture verification'));$null -ne $script:card} 'synthetic target listed' 10;([System.Windows.Automation.SelectionItemPattern]$card.GetCurrentPattern([System.Windows.Automation.SelectionItemPattern]::Pattern)).Select();$ok=Control $picker AcceptButton;([System.Windows.Automation.InvokePattern]$ok.GetCurrentPattern([System.Windows.Automation.InvokePattern]::Pattern)).Invoke();Wait-For {!(Status $id).picking} 'Picker completed'}
+function Select-TestTarget($id){Open-Picker $id;Wait-For {$script:card=$picker.FindFirst([System.Windows.Automation.TreeScope]::Descendants,[System.Windows.Automation.PropertyCondition]::new([System.Windows.Automation.AutomationElement]::NameProperty,'atelier-yuu Phase 7 capture verification'));$null -ne $script:card} 'synthetic target listed' 10;([System.Windows.Automation.SelectionItemPattern]$card.GetCurrentPattern([System.Windows.Automation.SelectionItemPattern]::Pattern)).Select();$ok=Control $picker AcceptButton;([System.Windows.Automation.InvokePattern]$ok.GetCurrentPattern([System.Windows.Automation.InvokePattern]::Pattern)).Invoke();Wait-For {!(Status $id).picking} 'Picker completed'}
 try{
  New-Item -ItemType Directory -Path $testRoot|Out-Null
- $settingsDir=Join-Path $testRoot 'r/Ateliers-Dev/Ai-Assistant.Debug';New-Item -ItemType Directory -Path $settingsDir -Force|Out-Null
+ $settingsDir=Join-Path $testRoot 'r/atelier-yuu/Ai-Assistant.Debug';New-Item -ItemType Directory -Path $settingsDir -Force|Out-Null
  @{version=1;summaryModel=$null;allowLoad=$true;allowUnload=$true;aiPaused=$false;sources=@();screenMonitor=@{model=$Model;intervalSeconds=30;prompt='検証用ウィンドウの内容を日本語で一文で説明してください。'}}|ConvertTo-Json -Depth 8|Set-Content (Join-Path $settingsDir 'worker-settings.json')
  Start-Worker;$initial=Api GET monitors;$a=$initial.monitors[0].definition.monitorId
  Check ($initial.monitors.Count -eq 1 -and !(Status $a).active) 'legacy single definition migrates to one stopped stable ID'
@@ -79,5 +79,5 @@ finally{
  if($null -ne $worker){try{$null=Api POST shutdown}catch{};$worker.WaitForExit(15000)|Out-Null}
  foreach($p in @($worker)+$clients){if($null -ne $p){$p.Refresh();if(!$p.HasExited){Stop-Process -Id $p.Id -Force}}}
  $report|Set-Content -LiteralPath $reportPath;Write-Output ('Report: '+$reportPath)
- $full=[IO.Path]::GetFullPath($testRoot);if([IO.Path]::GetDirectoryName($full) -ne [IO.Path]::GetFullPath($env:TEMP).TrimEnd([IO.Path]::DirectorySeparatorChar) -or [IO.Path]::GetFileName($full) -notlike 'ateliers-multi-native-*'){throw 'Unsafe root'};if(Test-Path -LiteralPath $full){Remove-Item -LiteralPath $full -Recurse -Force}
+ $full=[IO.Path]::GetFullPath($testRoot);if([IO.Path]::GetDirectoryName($full) -ne [IO.Path]::GetFullPath($env:TEMP).TrimEnd([IO.Path]::DirectorySeparatorChar) -or [IO.Path]::GetFileName($full) -notlike 'atelier-yuu-multi-native-*'){throw 'Unsafe root'};if(Test-Path -LiteralPath $full){Remove-Item -LiteralPath $full -Recurse -Force}
 }
